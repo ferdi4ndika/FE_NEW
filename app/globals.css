@@ -24,3 +24,34 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+/* CSS Khusus untuk Mode Cetak/PDF */
+@media print {
+  .page-container {
+    display: block !important;
+    width: 210mm;
+    /* JANGAN gunakan height: 297mm agar konten bisa mengalir */
+    min-height: 297mm; 
+    padding: 40mm 30mm 30mm 40mm; /* Atas, Kanan, Bawah, Kiri (4433) */
+    box-sizing: border-box;
+    page-break-after: always; /* Selesai satu bab, ganti kertas */
+    position: relative;
+    background: white;
+  }
+
+  /* Ini rahasianya agar nomor halaman muncul di setiap lembar otomatis */
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  /* Mencegah judul bab terpotong di tengah-tengah */
+  h2, h3 {
+    page-break-after: avoid;
+  }
+  
+  /* Mencegah paragraf terpotong buruk */
+  p {
+    orphans: 3;
+    widows: 3;
+  }
+}
